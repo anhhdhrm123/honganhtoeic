@@ -1,5 +1,5 @@
 /* Giữ khung app trên máy để mở nhanh và mở được khi mất mạng. Dữ liệu học không đi qua đây. */
-const V='khung-ecbbdc1136',SHELL=["./","pro.css?v=23fde09550","js/config.js?v=7b48aae470","js/app.js?v=043a6e1a0f","js/lib/three.min.js","js/lib/OrbitControls.js","logo.webp","img/co-lien.webp","img/icon.svg","manifest.webmanifest"],TIENG='tieng',THEM='them';
+const V='khung-1855867306',SHELL=["./","pro.css?v=49ff6607b3","js/config.js?v=7b48aae470","js/app.js?v=261ae26d69","js/lib/three.min.js","js/lib/OrbitControls.js","logo.webp","img/sen.webp?v=1c92a2","img/sen-nho.webp?v=fc4e3f","img/dem.webp?v=21dc76","img/co-canh.webp?v=4739bf","img/dam0.webp?v=4289e4","img/co.webp?v=6c3907","img/co-nho.webp?v=6b123a","img/icon.svg?v=76a959","manifest.webmanifest"],TIENG='tieng',THEM='them';
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('khung-')&&k!==V)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener('message',e=>{if(e.data==='doi')self.skipWaiting();});

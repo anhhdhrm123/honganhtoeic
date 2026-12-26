@@ -113,7 +113,7 @@ function ghiMa_(m) {
     ['Link vào thẳng', LINK_APP + '#ma=' + m],
     ['Cách dùng', 'Mở link app ở máy bất kỳ, nhập mã học một lần. Máy đó sẽ tự lấy tiến độ và tự lưu lên đây.'],
     ['Lưu ý', 'Ai có mã học đều xem và sửa được tiến độ của chị. Lộ mã thì vào menu Hồng Anh TOEIC, chọn Đổi mã học.'],
-    ['Nói tự do', 'Muốn cô Liên trò chuyện tự do: dán khóa Gemini vào Cài đặt dự án, Thuộc tính tập lệnh, tên GEMINI_API_KEY.']
+    ['Nói tự do', 'Muốn cô Hồng Anh trò chuyện tự do: dán khóa Gemini vào Cài đặt dự án, Thuộc tính tập lệnh, tên GEMINI_API_KEY.']
   ]);
   sh.getRange('A1:A6').setFontWeight('bold');
   sh.getRange('B1').setFontSize(18).setFontWeight('bold').setBackground('#0b1738').setFontColor('#efda9f');

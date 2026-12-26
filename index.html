@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>Hồng Anh TOEIC</title>
-<meta name="description" content="App học tiếng Anh và luyện TOEIC bằng tiếng Việt: gọi điện nói chuyện với cô Liên, lộ trình từng ngày, bài nghe thu sẵn, tiến độ theo chị sang mọi máy.">
+<meta name="description" content="App học tiếng Anh và luyện TOEIC bằng tiếng Việt: gọi điện nói chuyện với cô Hồng Anh, lộ trình từng ngày, bài nghe thu sẵn, tiến độ theo chị sang mọi máy.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#071028">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon.svg?v=76a959" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-180.png?v=975456">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="HA TOEIC">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,10 +23,10 @@ a{color:var(--rose)}:focus-visible{outline:3px solid var(--gold);outline-offset:
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script>try{if(JSON.parse(localStorage.getItem("tc-light")))document.documentElement.classList.add("light")}catch(e){}</script>
-<link rel="stylesheet" href="pro.css?v=23fde09550">
+<link rel="stylesheet" href="pro.css?v=49ff6607b3">
 </head>
 <body class="nomic noai">
-<div id="splash" aria-hidden="true"><svg class="bl" viewBox="0 0 120 120"><path d="M60 96c-14-14-14-38 0-54 14 16 14 40 0 54z" fill="#b98a35" transform="rotate(-62 60 96)"/><path d="M60 96c-14-14-14-38 0-54 14 16 14 40 0 54z" fill="#b98a35" transform="rotate(62 60 96)"/><path d="M60 96c-15-15-15-42 0-60 15 18 15 45 0 60z" fill="#dcb665" transform="rotate(-31 60 96)"/><path d="M60 96c-15-15-15-42 0-60 15 18 15 45 0 60z" fill="#dcb665" transform="rotate(31 60 96)"/><path d="M60 96c-16-17-16-46 0-66 16 20 16 49 0 66z" fill="#efda9f"/></svg><img src="logo.webp" width="720" height="204" alt=""></div>
+<div id="splash" aria-hidden="true"><div class="sh"></div><img src="logo.webp" width="720" height="204" alt=""></div>
 <style>
 .top{display:flex;align-items:center;gap:6px 14px;background:var(--head);border-bottom:1px solid #c6a05655;color:#fff;padding:6px max(16px,3vw);position:sticky;top:0;z-index:20;flex-wrap:nowrap}
 .brand{margin-right:auto;flex:none;border-radius:8px}.brand img{display:block;height:54px;width:auto}@media(max-width:820px){.brand img{height:48px}}
@@ -45,7 +45,7 @@ a{color:var(--rose)}:focus-visible{outline:3px solid var(--gold);outline-offset:
 <style>
 .pondband{background:var(--head);color:#fff}.pondband .btn:not(.alt){background:#efda9f;border-color:#efda9f;color:#1b1404}.pondhead{max-width:1080px;margin:auto;padding:clamp(18px,3vw,32px) max(16px,3vw) 6px;display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between}.pondhead p{color:#c5cfe8;margin:8px 0 0}
 .stage{position:relative;overflow:hidden;width:100%}.pond{height:clamp(300px,50vh,480px)}.pond.low{height:clamp(210px,40vh,360px)}.nw td:first-child{white-space:nowrap}.stage .wait{position:absolute;inset:0;display:grid;place-items:center;color:#c5cfe8;font-size:15px;padding:20px;text-align:center}
-.tags button,.tags span{position:absolute;left:0;top:0;white-space:nowrap}.tags button{border:0;background:#050c20cc;color:#f3e3b3;font:500 13px/1 Lexend,sans-serif;padding:7px 10px;border-radius:99px;cursor:pointer}.tags button.on{background:#efda9f;color:#1b1404;font-weight:600;z-index:2}.tags button.late{background:#ffe1dd;color:#7a1f16}.tags.flat span{font-weight:600;font-size:14px;color:#0b1738;pointer-events:none}.tags.flat .on{color:#7d5715}
+.tags button,.tags span{position:absolute;left:0;top:0;white-space:nowrap}.tags button{border:0;background:#050c20cc;color:#f3e3b3;font:500 13px/1 Lexend,sans-serif;padding:7px 10px;border-radius:99px;cursor:pointer}.tags button.on{background:#efda9f;color:#1b1404;font-weight:600;z-index:2}.tags button.late{background:#ffe1dd;color:#7a1f16}.tags.flat span{font-weight:600;font-size:14px;color:#dfe6fb;pointer-events:none}.tags.flat .on{color:#efda9f}
 .tasks{list-style:none;margin:0;padding:0}.tasks li{display:grid;grid-template-columns:28px 1fr auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.tasks li:first-child{border-top:1px solid var(--line)}.tick{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}.done .tick{background:var(--good);border-color:var(--good);color:var(--bg)}.done h3{color:var(--sub)}.tasks p{margin:2px 0 0;font-size:15px;color:var(--sub)}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px);align-items:start}.stat{display:flex;gap:clamp(18px,4vw,48px);flex-wrap:wrap;margin:0 0 24px}.stat div{line-height:1.25}.stat b{display:block;font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em}.stat span{font-size:14px;color:var(--sub)}
 .stg{margin:34px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 32px}.unit{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none;align-items:center}.unit:hover h3{color:var(--rose)}.unit small{color:var(--sub);display:block}.unit.lock{opacity:.62}
@@ -103,7 +103,7 @@ input[type=text],input[type=date],input[type=number],textarea,select{width:100%;
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.vh:focus-visible+*,label.btn:focus-within{outline:3px solid var(--gold);outline-offset:2px}.chip2{display:inline-block;padding:2px 10px;border-radius:99px;border:1px solid var(--rose);color:var(--rose);font-weight:600;font-size:13px;white-space:nowrap}
 @media(max-width:980px){.nav .wide{display:none}}@media(min-width:821px) and (max-width:1080px){.nav a{padding:10px 8px;font-size:14px}}@media(max-width:820px){.nav a{font-size:12px;padding:6px 0}}
 .cstage{height:clamp(300px,54vh,540px);border-radius:18px;background:#0b1738;border:1px solid var(--line)}.cls{max-width:1080px;margin:-12px auto 0}.ctop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}.ctop b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ctop .chip{min-height:40px;font-size:13.5px;padding:4px 12px}
-.cbd{background:#103533;color:#f4f1e6;border:3px solid #c9a24a;border-radius:12px;padding:10px 18px;margin:12px 0 0}.cbd p{margin:2px 0;max-width:none}.cbd .en{font-size:20px}.cbd p+p{color:#efda9f}
+.cbd{background:linear-gradient(160deg,#12305a,#0a1836);color:#fff;border:2px solid #c9a256;border-radius:12px;padding:10px 18px;margin:12px 0 0}.cbd p{margin:2px 0;max-width:none}.cbd .en{font-size:20px}.cbd p+p{color:#efda9f}
 .cap{margin:16px 0 14px;min-height:92px}.cap .ysay{border-left:3px solid var(--s);padding-left:14px;max-width:none}.cap .cfx{border-left:3px solid var(--good);padding-left:14px;max-width:none}.tsay p.en{font-size:clamp(20px,2.500vw,25px);line-height:1.4;margin:6px 0 4px}.tsay .vi,.vi2{color:var(--sub)}.vi2 p{color:var(--ink)}.novi .tsay .vi{display:none}
 .cinr{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center}.nomic .cinr{grid-template-columns:1fr auto}.cinr textarea{min-height:52px;max-height:140px}.mic.go{box-shadow:0 0 0 7px color-mix(in srgb,var(--act) 32%,transparent)}.inclass #foot{display:none}
 .inclass .cstage{height:clamp(280px,46vh,540px)}@media(max-width:820px){.cls{margin-top:-14px}.cstage,.inclass .cstage{height:38vh;min-height:260px}.ctop .lnk{padding:4px 0}.inclass .cinr{position:sticky;bottom:74px;background:var(--bg);padding:8px 0;z-index:4}}
@@ -130,6 +130,6 @@ input[type=text],input[type=date],input[type=number],textarea,select{width:100%;
 <div class="dfoot"><div class="chips" id="quick"></div><div class="row" style="flex-wrap:nowrap;align-items:end"><textarea id="ask" rows="2" placeholder="Hỏi bất cứ điều gì về tiếng Anh" aria-label="Câu hỏi cho giáo viên"></textarea><button class="btn" id="askSend" type="button">Gửi</button></div></div></aside>
 <div id="toast" role="status" hidden></div>
 <script src="js/config.js?v=7b48aae470"></script>
-<script src="js/app.js?v=043a6e1a0f"></script>
+<script src="js/app.js?v=261ae26d69"></script>
 </body>
 </html>

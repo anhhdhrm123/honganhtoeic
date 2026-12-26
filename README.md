@@ -1,6 +1,6 @@
 # Hồng Anh TOEIC
 
-App tự học tiếng Anh và luyện TOEIC bằng tiếng Việt. Điểm chính là gọi điện nói chuyện hai chiều với cô Liên, giáo viên 3D.
+App tự học tiếng Anh và luyện TOEIC bằng tiếng Việt. Điểm chính là gọi điện nói chuyện hai chiều với cô Hồng Anh, giáo viên 3D.
 
 - Mở app: https://anhhdhrm123.github.io/honganhtoeic/
 - Giao diện: GitHub Pages (kho này). Trang phải nằm ngoài Apps Script vì Apps Script chặn mic.

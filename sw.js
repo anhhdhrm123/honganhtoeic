@@ -1,5 +1,5 @@
 /* Giữ khung app trên máy để mở nhanh và mở được khi mất mạng. Dữ liệu học không đi qua đây. */
-const V='khung-fa540ad124',SHELL=["./","pro.css?v=ebee2f2efb","js/config.js?v=7b48aae470","js/app.js?v=baf8382780","js/lib/three.min.js","js/lib/OrbitControls.js","logo.webp","img/co-lien.webp","img/icon.svg","manifest.webmanifest"],TIENG='tieng',THEM='them';
+const V='khung-ecbbdc1136',SHELL=["./","pro.css?v=23fde09550","js/config.js?v=7b48aae470","js/app.js?v=043a6e1a0f","js/lib/three.min.js","js/lib/OrbitControls.js","logo.webp","img/co-lien.webp","img/icon.svg","manifest.webmanifest"],TIENG='tieng',THEM='them';
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('khung-')&&k!==V)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener('message',e=>{if(e.data==='doi')self.skipWaiting();});

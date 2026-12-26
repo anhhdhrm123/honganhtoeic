@@ -1,5 +1,5 @@
 /**
- * HỒNG ANH TOEIC: máy chủ dữ liệu, bản 1.0
+ * HỒNG ANH TOEIC: máy chủ dữ liệu, bản 1.1
  * Gắn với Google Sheet HongAnhToeicDB. Giao diện nằm ở GitHub Pages và chỉ gọi vào đây khi có đúng mã học.
  * Không có mật khẩu hay khóa nào viết trong tệp này: mã học và khóa Gemini nằm trong Thuộc tính tập lệnh.
  *
@@ -11,7 +11,7 @@ const LINK_APP = 'https://anhhdhrm123.github.io/honganhtoeic/';
 const TAB = 'TIEN_DO', TAB_NGAY = 'BANG_HOC', TAB_MA = 'MA_HOC';
 const COT = ['khoa', 'bang', 'muc', 'sua_luc', 'so_thu_tu', 'noi_dung', 'noi_dung_2', 'noi_dung_3', 'may', 'gio_ghi'];
 const O_TOI_DA = 45000; // một ô Google Sheet chứa tối đa 50.000 ký tự
-const MO_HINH = { nhanh: ['gemini-flash-lite-latest', 'gemini-flash-latest'], ky: ['gemini-flash-latest', 'gemini-flash-lite-latest'] };
+const MO_HINH = { nhanh: ['gemini-flash-lite-latest', 'gemini-3.5-flash-lite', 'gemini-flash-latest'], ky: ['gemini-flash-latest', 'gemini-3.8-flash', 'gemini-flash-lite-latest'] };
 
 /* ===== Cài đặt: chạy hàm này một lần ===== */
 function caiDat() {
@@ -37,12 +37,35 @@ function caiDat() {
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Hồng Anh TOEIC')
+    .addItem('Dán khóa Gemini', 'danKhoaGemini')
+    .addItem('Gỡ khóa Gemini', 'goKhoaGemini')
+    .addSeparator()
     .addItem('Làm mới bảng học', 'lamMoiBang')
     .addItem('Đổi mã học (các máy cũ phải nhập lại)', 'doiMaTay')
     .addToUi();
 }
 function lamMoiBang() { veBangHoc_(docHet_().V); }
 function doiMaTay() { const m = maMoi_(); PropertiesService.getScriptProperties().setProperty('MA_HOC', m); ghiMa_(m); }
+
+/* ===== Khóa Gemini: chị tự dán, chỉ nằm trong Thuộc tính tập lệnh ===== */
+function danKhoaGemini() {
+  const ui = SpreadsheetApp.getUi(), P = PropertiesService.getScriptProperties(), cu = P.getProperty('GEMINI_API_KEY');
+  const r = ui.prompt('Dán khóa Gemini', 'Lấy khóa ở aistudio.google.com/apikey, bấm Create API key, sao chép rồi dán vào ô dưới. Khóa chỉ lưu trong Apps Script của chị, không ghi vào bảng.', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const khoa = r.getResponseText().replace(/\s+/g, '');
+  if (!/^[A-Za-z0-9_.\-]{30,}$/.test(khoa)) { ui.alert('Chuỗi vừa dán không giống khóa Gemini. Khóa thường bắt đầu bằng AQ. hoặc AIza, chị sao chép lại cả chuỗi nhé.'); return; }
+  P.setProperty('GEMINI_API_KEY', khoa);
+  try {
+    const k = thuKhoa_(P);
+    ui.alert('Đã nối Gemini', 'Gemini trả lời: ' + k.chu.trim().slice(0, 120) + '\n\nMở lại app là thấy mục Nói tự do với Gemini.', ui.ButtonSet.OK);
+  } catch (x) {
+    if (x.maLoi === 'het_luot' || x.maLoi === 'ai_ban') { ui.alert('Đã lưu khóa', 'Khóa đúng nhưng Gemini đang bận hoặc hết lượt. Chị thử lại sau trong app.', ui.ButtonSet.OK); return; }
+    if (cu) P.setProperty('GEMINI_API_KEY', cu); else P.deleteProperty('GEMINI_API_KEY');
+    ui.alert('Chưa nối được', x.maLoi === 'khoa_moi' ? 'Google từ chối loại khóa này trên tài khoản của chị. Chị vào AI Studio tạo khóa trong một dự án khác rồi dán lại.' : 'Google báo khóa không dùng được. Chị kiểm tra đã sao chép đủ chưa.\n\n' + String(x.message || '').slice(0, 200), ui.ButtonSet.OK);
+  }
+}
+function goKhoaGemini() { PropertiesService.getScriptProperties().deleteProperty('GEMINI_API_KEY'); SpreadsheetApp.getUi().alert('Đã gỡ khóa Gemini. Các bài soạn sẵn vẫn chạy bình thường.'); }
+const thuKhoa_ = P => goiGemini_({ contents: [{ role: 'user', parts: [{ text: 'Say hello to an English learner in one short, friendly sentence.' }] }], generationConfig: { temperature: .8, maxOutputTokens: 1024 } }, MO_HINH.nhanh, P);
 
 /* ===== Cửa vào ===== */
 function doGet() {
@@ -58,9 +81,10 @@ function doPost(e) {
   if (chuan_(r.ma) !== chuan_(ma)) { Utilities.sleep(700); return tra_({ ok: 0, loi: 'sai_ma' }); }
   try {
     if (r.lenh === 'dong_bo') return tra_(dongBo_(r, P));
-    if (r.lenh === 'kiem_tra') return tra_({ ok: 1, seq: soTT_(P), ai: P.getProperty('GEMINI_API_KEY') ? 1 : 0, gio: Date.now() });
+    if (r.lenh === 'kiem_tra') return tra_({ ok: 1, seq: soTT_(P), ai: P.getProperty('GEMINI_API_KEY') ? 1 : 0, bang: SpreadsheetApp.getActiveSpreadsheet().getUrl(), gio: Date.now() });
     if (r.lenh === 'doi_ma') { const m = maMoi_(); P.setProperty('MA_HOC', m); ghiMa_(m); return tra_({ ok: 1, ma: m }); }
     if (r.lenh === 'ai') return tra_(hoiAI_(r, P));
+    if (r.lenh === 'thu_khoa') return tra_(thuKhoa_(P));
     if (r.lenh === 'chep_loi') return tra_(chepLoi_(r, P));
     return tra_({ ok: 0, loi: 'khong_ro_lenh' });
   } catch (x) {
@@ -108,7 +132,8 @@ function docHet_() {
 function dongBo_(r, P) {
   const gui = Array.isArray(r.gui) ? r.gui.slice(0, 3000) : [], tu = Number(r.tu) || 0;
   let seq = soTT_(P);
-  if (!gui.length && tu === seq) return { ok: 1, seq, thay: [], gio: Date.now() };
+  const ai = P.getProperty('GEMINI_API_KEY') ? 1 : 0;
+  if (!gui.length && tu === seq) return { ok: 1, seq, ai, thay: [], gio: Date.now() };
   const khoa = LockService.getScriptLock();
   if (gui.length) khoa.waitLock(25000);
   try {
@@ -139,7 +164,7 @@ function dongBo_(r, P) {
     if (S.length || moi) { SpreadsheetApp.flush(); P.setProperty('SEQ', String(seq)); }
     const thay = V.filter(h => (tu > seq || Number(h[4]) > tu) && vua[h[0]] !== h[4]).map(h => [h[1], h[2], Number(h[3]), String(h[5]) + h[6] + h[7]]);
     if (coNgay) { const c = CacheService.getScriptCache(); if (!c.get('bang')) { c.put('bang', '1', 60); try { veBangHoc_(V); } catch (x) { console.warn(x); } } }
-    return { ok: 1, seq, thay, bo, lamLai: tu > seq ? 1 : 0, gio: Date.now() };
+    return { ok: 1, seq, ai, thay, bo, lamLai: tu > seq ? 1 : 0, gio: Date.now() };
   } finally { if (gui.length) khoa.releaseLock(); }
 }
 
@@ -190,7 +215,9 @@ function goiGemini_(than, dsMoHinh, P) {
       cuoi = 'trong'; continue;
     }
     cuoi = String(so);
-    if ([400, 401, 403].indexOf(so) >= 0) throw loi_('khoa_sai', kq.getContentText().slice(0, 200));
+    const tl = kq.getContentText();
+    if (so === 401 && /ACCESS_TOKEN_TYPE_UNSUPPORTED/.test(tl)) throw loi_('khoa_moi', 'Google từ chối loại khóa mới');
+    if (so === 401 || so === 403 || so === 400 && /API.?key/i.test(tl)) throw loi_('khoa_sai', tl.replace(/\s+/g, ' ').slice(0, 200));
   }
   throw loi_(cuoi === '429' ? 'het_luot' : 'ai_ban', 'Gemini trả về ' + cuoi);
 }

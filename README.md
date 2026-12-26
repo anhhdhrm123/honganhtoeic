@@ -21,4 +21,4 @@ Sửa `Code.gs` sau này thì triển khai lại bằng **Quản lý các bản 
 
 ## Nói tự do với Gemini (không bắt buộc)
 
-Trong Apps Script, vào **Cài đặt dự án**, **Thuộc tính tập lệnh**, thêm `GEMINI_API_KEY`. App tự hiện mục Nói tự do. Không có khóa thì mọi phần còn lại vẫn chạy.
+Lấy khóa ở https://aistudio.google.com/apikey. Mở bảng `HongAnhToeicDB`, menu **Hồng Anh TOEIC**, chọn **Dán khóa Gemini**. Máy chủ thử khóa ngay và cất trong Thuộc tính tập lệnh, không ghi ra bảng. App tự hiện mục Nói tự do. Không có khóa thì mọi phần còn lại vẫn chạy.
